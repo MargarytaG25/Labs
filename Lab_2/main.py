@@ -7,16 +7,17 @@ def process_file(file_path: str) -> dict[str, StationStats]:
     try:
         with open(file_path, "r", encoding="utf-8") as file:
             for line in file:
-                line = line.rstrip("\n")
-                if not line:
+                station, sep, temp_str = line.partition(";")
+                if not sep:
                     continue
 
-                station, temp_str = line.rsplit(";", 1)
                 temp = float(temp_str)
 
-                if station not in stats:
-                    stats[station] = StationStats()
-                stats[station].update(temp)
+                record = stats.get(station)
+                if record is None:
+                    record = StationStats()
+                    stats[station] = record
+                record.update(temp)
     except OSError as e:
         print(f"Ошибка при чтении файла '{file_path}': {e}", file=sys.stderr)
         sys.exit(1)
