@@ -1,6 +1,5 @@
 import math
 
-
 class StationStats:
     def __init__(self) -> None:
         self._min: float = math.inf
@@ -14,9 +13,9 @@ class StationStats:
         if value > self._max:
             self._max = value
         self._sum += value
-        self._count += 1
+        self._count +=1
 
-    def merge(self, other: "StationStats") -> None:
+    def merge(self, other:"StationStats") -> None:
         if other._count == 0:
             return
         if other._min < self._min:
@@ -43,7 +42,7 @@ class StationStats:
         if self._count == 0:
             return 0.0
         raw_mean = self._sum / self._count
-        return math.floor(raw_mean * 10.0 + 0.5) / 10.0
+        return ((raw_mean * 10.0 + 0.5) // 1) / 10.0
 
     def __repr__(self) -> str:
         return f"{self.min:.1f};{self.mean:.1f};{self.max:.1f}"
