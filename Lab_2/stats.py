@@ -1,8 +1,8 @@
 import math
 
+
 class StationStats:
     __slots__ = ("_min", "_max", "_sum", "_count")
-
 
     def __init__(self) -> None:
         self._min: float = math.inf
@@ -16,9 +16,9 @@ class StationStats:
         if value > self._max:
             self._max = value
         self._sum += value
-        self._count +=1
+        self._count += 1
 
-    def merge(self, other:"StationStats") -> None:
+    def merge(self, other: "StationStats") -> None:
         if other._count == 0:
             return
         if other._min < self._min:
